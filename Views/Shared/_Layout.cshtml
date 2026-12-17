@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Meditrack</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="#" aria-label="Meditrack ana sayfa">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z" /></svg>
+                </span>
+                <span class="brand-copy"><strong>Meditrack</strong><small>HASTANE OPERASYONLARI</small></span>
+            </a>
+
+            <div class="nav-label">ÇALIŞMA ALANI</div>
+            <nav class="primary-nav" aria-label="Ana menü">
+                <a class="nav-link is-active" href="#dashboard" data-view="dashboard" data-title="Genel Bakış">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+                    <span>Genel Bakış</span>
+                </a>
+                <a class="nav-link" href="#materials" data-view="materials" data-title="Sarf Malzemeler">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg>
+                    <span>Sarf Malzemeler</span><span class="nav-count">6</span>
+                </a>
+                <a class="nav-link" href="#devices" data-view="devices" data-title="Tıbbi Cihazlar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h2l1.5-2 2 5 1.5-3h1"/></svg>
+                    <span>Tıbbi Cihazlar</span>
+                </a>
+                <a class="nav-link" href="#requests" data-view="requests" data-title="Malzeme Talepleri">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+                    <span>Malzeme Talepleri</span><span class="nav-count nav-count--blue">1</span>
+                </a>
+                <a class="nav-link" href="#maintenance" data-view="maintenance" data-title="Bakım Takvimi">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/></svg>
+                    <span>Bakım Takvimi</span>
+                </a>
+                <a class="nav-link" href="#reports" data-view="reports" data-title="Raporlar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                    <span>Raporlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <span class="help-icon">i</span>
+                    <div><strong>Demo ortamı</strong><p>Ekranlardaki bilgiler örnek veridir.</p></div>
+                </div>
+                <div class="user-profile">
+                    <span class="avatar">AY</span>
+                    <span class="user-copy"><strong>Ayşe Yılmaz</strong><small>Depo Sorumlusu</small></span>
+                    <button class="more-button" type="button" aria-label="Profil seçenekleri">···</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu icon-button" id="sidebarToggle" type="button" aria-label="Menüyü aç/kapat">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div class="breadcrumb"><span>Kent Üniversitesi Hastanesi</span><span class="crumb-divider">/</span><strong id="activeCrumb">Genel Bakış</strong></div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="demo-chip"><span></span> DEMO VERİSİ</span>
+                    <button class="icon-button notification-button" type="button" data-toast="Yeni bildirim bulunmuyor." aria-label="Bildirimler">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i>
+                    </button>
+                    <span class="top-avatar">AY</span>
+                </div>
+            </header>
+
+            <div class="workspace">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    @await RenderSectionAsync("Modals", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

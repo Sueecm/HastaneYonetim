@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Genel Bakış";
+}
+
+<section class="page-view is-active" id="dashboard-view" data-page-title="Genel Bakış">
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">PAZARTESİ, 15 ARALIK 2026 <span class="eyebrow-dot"></span> MERKEZ HASTANE</div>
+            <h1>Günaydın, Ayşe <span class="wave">✳</span></h1>
+            <p>Hastane malzeme ve cihaz durumunun bugünkü özeti.</p>
+        </div>
+        <button class="button-primary" type="button" data-open="requestDialog"><span class="button-plus">+</span> Yeni malzeme talebi</button>
+    </div>
+
+    <div class="metric-grid">
+        <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon metric-icon--teal"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4.5 7.8l7.5 4.4 7.5-4.4M12 12.2V21"/></svg></span><span class="metric-kicker">TOPLAM KAYIT</span></div>
+            <div class="metric-value">248 <span>çeşit</span></div>
+            <div class="metric-foot"><span class="trend trend--neutral">↗ 12 yeni</span><span>bu ay</span></div>
+        </article>
+        <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon metric-icon--amber"><svg viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></span><span class="metric-kicker">KRİTİK STOK</span></div>
+            <div class="metric-value">06 <span>malzeme</span></div>
+            <div class="metric-foot"><span class="trend trend--warn">Kontrol gerekli</span><span>minimumun altında</span></div>
+        </article>
+        <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon metric-icon--blue"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h2l1.5-2 2 5 1.5-3h1"/></svg></span><span class="metric-kicker">KAYITLI CİHAZ</span></div>
+            <div class="metric-value">126 <span>cihaz</span></div>
+            <div class="metric-foot"><span class="trend trend--good">115 kullanımda</span><span>8 müsait · 3 bakımda</span></div>
+        </article>
+        <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon metric-icon--violet"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/></svg></span><span class="metric-kicker">YAKLAŞAN BAKIM</span></div>
+            <div class="metric-value">04 <span>cihaz</span></div>
+            <div class="metric-foot"><span class="trend trend--neutral">Önümüzdeki 7 gün</span><span>planlı bakım</span></div>
+        </article>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="panel usage-panel">
+            <div class="panel-heading">
+                <div><h2>Malzeme hareketleri</h2><p>Son 7 gün · depodan çıkış</p></div>
+                <button class="select-button" type="button" data-toast="Grafik dönemi: Son 7 gün">Son 7 gün <span>⌄</span></button>
+            </div>
+            <div class="chart-area" aria-label="Haftalık malzeme çıkış grafiği">
+                <div class="chart-y-labels"><span>120</span><span>90</span><span>60</span><span>30</span><span>0</span></div>
+                <div class="chart-content">
+                    <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="bars">
+                        <div class="bar-group"><span class="bar" style="--bar-height:38%"></span><small>Pzt</small></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:59%"></span><small>Sal</small></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:48%"></span><small>Çar</small></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:78%"></span><small>Per</small></div>
+                        <div class="bar-group"><span class="bar bar--active" style="--bar-height:66%"></span><small>Cum</small></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:43%"></span><small>Cmt</small></div>
+                        <div class="bar-group"><span class="bar" style="--bar-height:29%"></span><small>Paz</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot"></i> Depodan çıkan malzeme adedi</span><strong>Toplam <b>486</b> işlem</strong></div>
+        </section>
+
+        <section class="panel alerts-panel">
+            <div class="panel-heading"><div><h2>Öncelikli uyarılar</h2><p>İşlem bekleyen kayıtlar</p></div><span class="alert-total">3</span></div>
+            <div class="alert-list">
+                <article class="alert-row"><span class="alert-symbol alert-symbol--red">!</span><div><strong>Nitril Eldiven (M)</strong><p>Stok seviyesi kritik · Acil Servis Deposu</p></div><button type="button" class="text-arrow" data-view-link="materials">İncele <span>→</span></button></article>
+                <article class="alert-row"><span class="alert-symbol alert-symbol--amber">⌛</span><div><strong>Son kullanma tarihi</strong><p>2 malzemenin tarihi 30 gün içinde</p></div><button type="button" class="text-arrow" data-view-link="materials">İncele <span>→</span></button></article>
+                <article class="alert-row"><span class="alert-symbol alert-symbol--blue">⚙</span><div><strong>Hasta Monitörü · HM-204</strong><p>Periyodik bakım 18 Aralık'ta</p></div><button type="button" class="text-arrow" data-view-link="maintenance">İncele <span>→</span></button></article>
+            </div>
+        </section>
+
+        <section class="panel requests-panel">
+            <div class="panel-heading"><div><h2>Son malzeme talepleri</h2><p>Bölümlerden gelen güncel talepler</p></div><button class="text-arrow" type="button" data-view-link="requests">Tüm talepler <span>→</span></button></div>
+            <div class="table-wrap">
+                <table class="data-table compact-table">
+                    <thead><tr><th>TALEP NO</th><th>BÖLÜM</th><th>MALZEME</th><th>TARİH</th><th>DURUM</th></tr></thead>
+                    <tbody id="dashboardRequestRows">
+                        <tr><td class="mono">#TL-1048</td><td>Acil Servis</td><td>Nitril Eldiven (M)</td><td>Bugün, 08:42</td><td><span class="status status--pending">Onay bekliyor</span></td></tr>
+                        <tr><td class="mono">#TL-1047</td><td>2. Kat · Cerrahi</td><td>Steril Gazlı Bez</td><td>Bugün, 08:16</td><td><span class="status status--approved">Onaylandı</span></td></tr>
+                        <tr><td class="mono">#TL-1046</td><td>Yoğun Bakım</td><td>İnfüzyon Seti</td><td>Dün, 16:20</td><td><span class="status status--delivered">Teslim edildi</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Son işlemler</h2><p>Sistemdeki son hareketler</p></div><button class="subtle-icon" type="button" data-toast="Son hareketler görüntüleniyor." aria-label="Diğer seçenekler">···</button></div>
+            <div class="activity-list" id="activityList">
+                <article class="activity-row"><span class="activity-icon activity-icon--green">✓</span><div><strong>Talep teslim edildi</strong><p>İnfüzyon Seti · Yoğun Bakım</p><small>Bugün, 09:12 · Zeynep K.</small></div></article>
+                <article class="activity-row"><span class="activity-icon activity-icon--blue">↗</span><div><strong>Cihaz bölüme atandı</strong><p>EKG Cihazı · Kardiyoloji</p><small>Bugün, 08:55 · Mehmet A.</small></div></article>
+                <article class="activity-row"><span class="activity-icon activity-icon--amber">!</span><div><strong>Stok uyarısı oluşturuldu</strong><p>Nitril Eldiven (M) · Acil Servis</p><small>Bugün, 08:30 · Sistem</small></div></article>
+            </div>
+        </section>
+    </div>
+</section>
+
+<section class="page-view" id="materials-view" data-page-title="Sarf Malzemeler">
+    <div class="page-heading page-heading--compact">
+        <div><div class="eyebrow">DEPO YÖNETİMİ</div><h1>Sarf malzemeler</h1><p>Stok seviyelerini, son kullanma tarihlerini ve depo hareketlerini takip edin.</p></div>
+        <button class="button-primary" type="button" data-open="materialDialog"><span class="button-plus">+</span> Malzeme tanımla</button>
+    </div>
+    <div class="metric-strip"><div><span>Toplam malzeme çeşidi</span><strong id="materialCount">248</strong></div><div><span>Kritik stok</span><strong class="text-red">6</strong></div><div><span>Yaklaşan son kullanma</span><strong class="text-amber">2</strong></div><div><span>Depo konumu</span><strong>4 depo</strong></div></div>
+    <section class="panel list-panel">
+        <div class="list-toolbar"><div class="filter-tabs"><button class="filter-tab is-selected" type="button" data-material-filter="all">Tümü <span>248</span></button><button class="filter-tab" type="button" data-material-filter="critical">Kritik stok <span>6</span></button><button class="filter-tab" type="button" data-material-filter="expiry">SKT yaklaşıyor <span>2</span></button></div><div class="toolbar-actions"><label class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="materialSearch" type="search" placeholder="Malzeme ara..." aria-label="Malzeme ara" /></label><button class="select-button" type="button" data-toast="Depo filtresi: Tüm depolar">Tüm depolar <span>⌄</span></button></div></div>
+        <div class="table-wrap">
+            <table class="data-table" id="materialsTable">
+                <thead><tr><th>MALZEME</th><th>KATEGORİ</th><th>STOK</th><th>MİN. SEVİYE</th><th>SON KULLANMA</th><th>DEPO KONUMU</th><th>DURUM</th><th></th></tr></thead>
+                <tbody id="materialRows">
+                    <tr data-material-state="normal"><td><div class="item-cell"><span class="product-icon product-icon--mint">✚</span><span><strong>Steril Gazlı Bez 10×10</strong><small>MLZ-00124 · Paket</small></span></div></td><td>Sarf malzeme</td><td><strong>68</strong> paket</td><td>30 paket</td><td>12.09.2027</td><td>Merkez Depo · A-04</td><td><span class="status status--good">Yeterli</span></td><td><button class="row-menu" type="button" data-toast="Malzeme seçenekleri">···</button></td></tr>
+                    <tr data-material-state="critical"><td><div class="item-cell"><span class="product-icon product-icon--rose">＋</span><span><strong>Nitril Eldiven (M)</strong><small>MLZ-00087 · Kutu</small></span></div></td><td>Koruyucu ekipman</td><td><strong class="text-red">24</strong> kutu</td><td>40 kutu</td><td>22.04.2028</td><td>Acil Servis · D-02</td><td><span class="status status--critical">Kritik stok</span></td><td><button class="row-menu" type="button" data-toast="Malzeme seçenekleri">···</button></td></tr>
+                    <tr data-material-state="critical"><td><div class="item-cell"><span class="product-icon product-icon--blue">↗</span><span><strong>İnfüzyon Seti</strong><small>MLZ-00208 · Adet</small></span></div></td><td>Tıbbi sarf</td><td><strong class="text-red">14</strong> adet</td><td>24 adet</td><td>18.06.2027</td><td>Merkez Depo · B-01</td><td><span class="status status--critical">Kritik stok</span></td><td><button class="row-menu" type="button" data-toast="Malzeme seçenekleri">···</button></td></tr>
+                    <tr data-material-state="expiry"><td><div class="item-cell"><span class="product-icon product-icon--violet">▤</span><span><strong>Tek Kullanımlık Enjektör 5 ml</strong><small>MLZ-00146 · Paket</small></span></div></td><td>Tıbbi sarf</td><td><strong>31</strong> paket</td><td>20 paket</td><td><span class="text-amber">08.01.2027</span></td><td>2. Kat · C-03</td><td><span class="status status--expiry">SKT yaklaşıyor</span></td><td><button class="row-menu" type="button" data-toast="Malzeme seçenekleri">···</button></td></tr>
+                    <tr data-material-state="normal"><td><div class="item-cell"><span class="product-icon product-icon--amber">＋</span><span><strong>Cerrahi Maske</strong><small>MLZ-00042 · Kutu</small></span></div></td><td>Koruyucu ekipman</td><td><strong>51</strong> kutu</td><td>35 kutu</td><td>04.11.2027</td><td>Merkez Depo · A-02</td><td><span class="status status--good">Yeterli</span></td><td><button class="row-menu" type="button" data-toast="Malzeme seçenekleri">···</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer"><span>5 örnek kayıt gösteriliyor <span class="muted">· demo verisi</span></span><div class="pagination"><button type="button" disabled>‹</button><button class="page-number is-current" type="button">1</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">2</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">3</button><span>…</span><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">50</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">›</button></div></div>
+    </section>
+</section>
+
+<section class="page-view" id="devices-view" data-page-title="Tıbbi Cihazlar">
+    <div class="page-heading page-heading--compact"><div><div class="eyebrow">DEMİRBAŞ VE CİHAZ TAKİBİ</div><h1>Tıbbi cihazlar</h1><p>Cihazların bulunduğu bölümü, kullanım durumunu ve bakım geçmişini izleyin.</p></div><button class="button-primary" type="button" data-toast="Cihaz kayıt formu demo sürümünde kapalı."><span class="button-plus">+</span> Cihaz kaydı</button></div>
+    <div class="metric-strip"><div><span>Kayıtlı cihaz</span><strong>126</strong></div><div><span>Kullanımda</span><strong class="text-blue">115</strong></div><div><span>Müsait</span><strong class="text-green">8</strong></div><div><span>Bakımda</span><strong class="text-amber">3</strong></div></div>
+    <section class="panel list-panel">
+        <div class="list-toolbar"><div class="filter-tabs"><button class="filter-tab is-selected" type="button" data-device-filter="all">Tümü <span>126</span></button><button class="filter-tab" type="button" data-device-filter="use">Kullanımda <span>118</span></button><button class="filter-tab" type="button" data-device-filter="service">Bakımda <span>3</span></button><button class="filter-tab" type="button" data-device-filter="available">Müsait <span>8</span></button></div><div class="toolbar-actions"><label class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="deviceSearch" type="search" placeholder="Cihaz veya seri no ara..." aria-label="Cihaz ara" /></label><button class="select-button" type="button" data-toast="Bölüm filtresi: Tüm bölümler">Tüm bölümler <span>⌄</span></button></div></div>
+        <div class="table-wrap"><table class="data-table" id="devicesTable"><thead><tr><th>CİHAZ</th><th>SERİ NO</th><th>BULUNDUĞU BÖLÜM</th><th>SON BAKIM</th><th>SONRAKİ BAKIM</th><th>DURUM</th><th></th></tr></thead><tbody id="deviceRows">
+            <tr data-device-state="use"><td><div class="item-cell"><span class="device-icon">▣</span><span><strong>Hasta Monitörü</strong><small>Mindray · BeneVision N12</small></span></div></td><td class="mono">HM-204</td><td>2. Kat · Cerrahi</td><td>18.09.2026</td><td><span class="text-amber">18.12.2026</span></td><td><span class="status status--inuse">Kullanımda</span></td><td><button class="row-menu" type="button" data-toast="Cihaz seçenekleri">···</button></td></tr>
+            <tr data-device-state="service"><td><div class="item-cell"><span class="device-icon device-icon--violet">▣</span><span><strong>İnfüzyon Pompası</strong><small>B. Braun · Infusomat Space</small></span></div></td><td class="mono">IP-118</td><td>Biyomedikal · Atölye</td><td>—</td><td>Bakım sürüyor</td><td><span class="status status--maintenance">Bakımda</span></td><td><button class="row-menu" type="button" data-toast="Cihaz seçenekleri">···</button></td></tr>
+            <tr data-device-state="available"><td><div class="item-cell"><span class="device-icon device-icon--mint">▣</span><span><strong>Defibrilatör</strong><small>Philips · HeartStart XL</small></span></div></td><td class="mono">DEF-033</td><td>Merkez Depo · Cihaz Alanı</td><td>02.10.2026</td><td>02.04.2027</td><td><span class="status status--available">Müsait</span></td><td><button class="row-menu" type="button" data-toast="Cihaz seçenekleri">···</button></td></tr>
+            <tr data-device-state="use"><td><div class="item-cell"><span class="device-icon device-icon--blue">▣</span><span><strong>EKG Cihazı</strong><small>GE Healthcare · MAC 2000</small></span></div></td><td class="mono">EKG-011</td><td>Kardiyoloji</td><td>11.11.2026</td><td>11.05.2027</td><td><span class="status status--inuse">Kullanımda</span></td><td><button class="row-menu" type="button" data-toast="Cihaz seçenekleri">···</button></td></tr>
+        </tbody></table></div>
+        <div class="table-footer"><span>4 örnek cihaz gösteriliyor <span class="muted">· demo verisi</span></span><div class="pagination"><button type="button" disabled>‹</button><button class="page-number is-current" type="button">1</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">2</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">›</button></div></div>
+    </section>
+    <div class="info-banner"><span class="info-mark">i</span><p>Her cihaz, benzersiz bir envanter numarasıyla izlenir. Bu demo ekranında hasta bilgisi tutulmaz.</p></div>
+</section>
+
+<section class="page-view" id="requests-view" data-page-title="Malzeme Talepleri">
+    <div class="page-heading page-heading--compact"><div><div class="eyebrow">BÖLÜM İSTEKLERİ</div><h1>Malzeme talepleri</h1><p>Bölümlerden gelen ihtiyaçları inceleyin ve teslim durumunu güncelleyin.</p></div><button class="button-primary" type="button" data-open="requestDialog"><span class="button-plus">+</span> Yeni talep</button></div>
+    <div class="metric-strip"><div><span>İşlem bekliyor</span><strong class="text-amber" id="pendingCount">1</strong></div><div><span>Onaylanan</span><strong class="text-blue">8</strong></div><div><span>Bugün teslim edilen</span><strong class="text-green">12</strong></div><div><span>Bu ay toplam talep</span><strong>184</strong></div></div>
+    <section class="panel list-panel"><div class="list-toolbar"><div class="filter-tabs"><button class="filter-tab is-selected" type="button" data-request-filter="all">Tüm talepler</button><button class="filter-tab" type="button" data-request-filter="pending">Onay bekliyor</button><button class="filter-tab" type="button" data-request-filter="approved">Onaylandı</button><button class="filter-tab" type="button" data-request-filter="delivered">Teslim edildi</button></div><div class="toolbar-actions"><label class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="requestSearch" type="search" placeholder="Talep veya bölüm ara..." aria-label="Talep ara" /></label></div></div>
+        <div class="table-wrap"><table class="data-table" id="requestsTable"><thead><tr><th>TALEP NO</th><th>BÖLÜM</th><th>MALZEME</th><th>MİKTAR</th><th>TALEP TARİHİ</th><th>TALEP EDEN</th><th>DURUM</th><th>İŞLEM</th></tr></thead><tbody id="requestRows">
+            <tr data-request-state="pending"><td class="mono">#TL-1048</td><td>Acil Servis</td><td><strong>Nitril Eldiven (M)</strong></td><td>20 kutu</td><td>15.12.2026 · 08:42</td><td>Zeynep K.</td><td><span class="status status--pending">Onay bekliyor</span></td><td><button class="small-action" type="button" data-complete-request>Onayla</button></td></tr>
+            <tr data-request-state="approved"><td class="mono">#TL-1047</td><td>2. Kat · Cerrahi</td><td><strong>Steril Gazlı Bez 10×10</strong></td><td>50 paket</td><td>15.12.2026 · 08:16</td><td>Ayşe Y.</td><td><span class="status status--approved">Onaylandı</span></td><td><button class="small-action small-action--quiet" type="button" data-complete-request>Teslim et</button></td></tr>
+            <tr data-request-state="delivered"><td class="mono">#TL-1046</td><td>Yoğun Bakım</td><td><strong>İnfüzyon Seti</strong></td><td>12 adet</td><td>14.12.2026 · 16:20</td><td>Mehmet T.</td><td><span class="status status--delivered">Teslim edildi</span></td><td><span class="muted">Tamamlandı</span></td></tr>
+        </tbody></table></div><div class="table-footer"><span>3 örnek talep gösteriliyor <span class="muted">· demo verisi</span></span><div class="pagination"><button type="button" disabled>‹</button><button class="page-number is-current" type="button">1</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">2</button><button type="button" data-toast="Demo görünümünde örnek kayıtlar gösteriliyor.">›</button></div></div></section>
+</section>
+
+<section class="page-view" id="maintenance-view" data-page-title="Bakım Takvimi">
+    <div class="page-heading page-heading--compact"><div><div class="eyebrow">BİYOMEDİKAL BİRİMİ</div><h1>Bakım takvimi</h1><p>Planlı bakım ve cihaz servis kayıtlarını tek yerden izleyin.</p></div><button class="button-primary" type="button" data-toast="Yeni bakım kaydı demo sürümünde kapalı."><span class="button-plus">+</span> Bakım kaydı oluştur</button></div>
+    <div class="maintenance-summary"><div class="summary-date"><span>BUGÜN</span><strong>15</strong><small>Aralık 2026</small></div><div class="summary-copy"><span class="status status--expiry">4 bakım yaklaşıyor</span><h2>Bu hafta planlanan işlemler</h2><p>Bakım zamanı yaklaşan cihazları kontrol edin ve durumlarını güncel tutun.</p></div><div class="summary-legend"><span><i class="legend-dot legend-dot--blue"></i> Planlı bakım</span><span><i class="legend-dot legend-dot--amber"></i> Yaklaşıyor</span><span><i class="legend-dot legend-dot--red"></i> Gecikmiş</span></div></div>
+    <section class="panel list-panel"><div class="panel-heading maintenance-heading"><div><h2>Yaklaşan bakım kayıtları</h2><p>15–21 Aralık 2026</p></div><button class="select-button" type="button" data-toast="Takvim görünümü açılıyor.">Haftalık görünüm <span>⌄</span></button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TARİH</th><th>CİHAZ</th><th>ENVANTER NO</th><th>BÖLÜM</th><th>İŞLEM TÜRÜ</th><th>TEKNİSYEN</th><th>DURUM</th></tr></thead><tbody>
+        <tr><td><strong>18 Ara</strong><small class="cell-sub">Cuma · 09:00</small></td><td>Hasta Monitörü</td><td class="mono">HM-204</td><td>2. Kat · Cerrahi</td><td>Periyodik bakım</td><td>Emre D.</td><td><span class="status status--expiry">Yaklaşıyor</span></td></tr>
+        <tr><td><strong>19 Ara</strong><small class="cell-sub">Cumartesi · 11:30</small></td><td>Defibrilatör</td><td class="mono">DEF-021</td><td>Acil Servis</td><td>Fonksiyon kontrolü</td><td>Emre D.</td><td><span class="status status--approved">Planlandı</span></td></tr>
+        <tr><td><strong>21 Ara</strong><small class="cell-sub">Pazartesi · 14:00</small></td><td>İnfüzyon Pompası</td><td class="mono">IP-093</td><td>Yoğun Bakım</td><td>Kalibrasyon</td><td>Selin A.</td><td><span class="status status--approved">Planlandı</span></td></tr>
+        <tr><td><strong>12 Ara</strong><small class="cell-sub">Tamamlandı</small></td><td>EKG Cihazı</td><td class="mono">EKG-011</td><td>Kardiyoloji</td><td>Periyodik bakım</td><td>Selin A.</td><td><span class="status status--delivered">Tamamlandı</span></td></tr>
+    </tbody></table></div></section>
+    <div class="info-banner"><span class="info-mark">i</span><p>Bakım tamamlandığında işlem tarihi, sonucu ve teknisyen bilgisi cihazın geçmişine eklenir.</p></div>
+</section>
+
+<section class="page-view" id="reports-view" data-page-title="Raporlar">
+    <div class="page-heading page-heading--compact"><div><div class="eyebrow">İZLEME VE RAPORLAMA</div><h1>Raporlar</h1><p>Örnek operasyon göstergeleri. Gerçek performans verisi içermez.</p></div><button class="button-secondary" type="button" data-toast="Demo raporu indirilmeye hazır değil."><span>↓</span> Raporu dışa aktar</button></div>
+    <div class="report-grid"><article class="panel report-card"><div class="panel-heading"><div><h2>Malzeme talepleri</h2><p>Aralık 2026 · demo dağılımı</p></div><span class="report-total">184</span></div><div class="horizontal-bars"><div><span>Acil Servis</span><b>62</b><i><em style="--width:82%"></em></i></div><div><span>Yoğun Bakım</span><b>48</b><i><em style="--width:64%"></em></i></div><div><span>Cerrahi</span><b>41</b><i><em style="--width:54%"></em></i></div><div><span>Kardiyoloji</span><b>33</b><i><em style="--width:43%"></em></i></div></div></article><article class="panel report-card"><div class="panel-heading"><div><h2>Cihaz durumu</h2><p>Envanterdeki örnek dağılım</p></div><span class="report-total">126</span></div><div class="device-breakdown"><div class="donut"><div><strong>126</strong><small>cihaz</small></div></div><div class="breakdown-legend"><span><i class="legend-dot legend-dot--green"></i>Kullanımda <b>115</b></span><span><i class="legend-dot legend-dot--blue"></i>Müsait <b>8</b></span><span><i class="legend-dot legend-dot--amber"></i>Bakımda <b>3</b></span></div></div></article></div>
+    <div class="info-banner"><span class="info-mark">i</span><p>Grafik ve sayılar sunum prototipi için oluşturulmuş örnek verilerdir; gerçek hastane verisi değildir.</p></div>
+</section>
+
+@section Modals {
+    <dialog class="modal" id="requestDialog">
+        <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Kapat">×</button></form>
+        <div class="modal-heading"><span class="modal-icon modal-icon--blue">＋</span><div><h2>Yeni malzeme talebi</h2><p>İhtiyaç duyulan malzemeyi ve teslim edilecek bölümü seçin.</p></div></div>
+        <form id="requestForm" class="modal-form">
+            <label>Talep eden bölüm<select id="requestDepartment" required><option value="">Bölüm seçin</option><option>Acil Servis</option><option>2. Kat · Cerrahi</option><option>Yoğun Bakım</option><option>Kardiyoloji</option></select></label>
+            <label>Malzeme<select id="requestMaterial" required><option value="">Malzeme seçin</option><option>Nitril Eldiven (M)</option><option>Steril Gazlı Bez 10×10</option><option>İnfüzyon Seti</option><option>Cerrahi Maske</option></select></label>
+            <div class="form-row"><label>Miktar<input id="requestQuantity" type="number" min="1" placeholder="Örn. 10" required /></label><label>Birim<select id="requestUnit"><option>adet</option><option>paket</option><option>kutu</option></select></label></div>
+            <label>Açıklama <span class="optional-label">İsteğe bağlı</span><textarea id="requestNote" rows="2" placeholder="Talep hakkında kısa not..."></textarea></label>
+            <div class="modal-footer"><button class="button-secondary" type="button" data-close-dialog>Vazgeç</button><button class="button-primary" type="submit">Talebi oluştur <span>→</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="materialDialog">
+        <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Kapat">×</button></form>
+        <div class="modal-heading"><span class="modal-icon modal-icon--mint">▤</span><div><h2>Malzeme tanımla</h2><p>Demo listesine yeni bir sarf malzemesi ekleyin.</p></div></div>
+        <form id="materialForm" class="modal-form">
+            <label>Malzeme adı<input id="newMaterialName" type="text" placeholder="Örn. Steril örtü" required /></label>
+            <div class="form-row"><label>Kategori<select id="newMaterialCategory"><option>Sarf malzeme</option><option>Koruyucu ekipman</option><option>Tıbbi sarf</option></select></label><label>Başlangıç stoku<input id="newMaterialStock" type="number" min="0" placeholder="0" required /></label></div>
+            <div class="form-row"><label>Birim<select id="newMaterialUnit"><option>adet</option><option>paket</option><option>kutu</option></select></label><label>Minimum seviye<input id="newMaterialMinimum" type="number" min="0" placeholder="0" required /></label></div>
+            <div class="modal-footer"><button class="button-secondary" type="button" data-close-dialog>Vazgeç</button><button class="button-primary" type="submit">Malzemeyi ekle <span>→</span></button></div>
+        </form>
+    </dialog>
+}
